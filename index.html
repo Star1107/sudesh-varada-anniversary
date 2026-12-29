@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sudesh & Varada | 25th Anniversary</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main class="page">
+
+    <!-- Decorative rose petals -->
+    <span class="petal p1"></span>
+    <span class="petal p2"></span>
+    <span class="petal p3"></span>
+    <span class="petal p4"></span>
+    <span class="petal p5"></span>
+    <span class="petal p6"></span>
+
+    <!-- Heading -->
+    <header class="intro">
+        <p class="eyebrow">A special celebration</p>
+        <h1>With love, you're invited</h1>
+        <p class="hint">A little celebration of a lifetime together</p>
+    </header>
+
+    <!-- Envelope Scene -->
+    <section class="scene" id="scene">
+
+        <!-- Invitation Card -->
+        <article class="card" id="invitationCard">
+
+            <!-- Folded Front -->
+            <div class="folded-front">
+                <div class="front-decoration">
+                    <span class="front-small">A SPECIAL CELEBRATION</span>
+                    <span class="front-title">25</span>
+                    <span class="front-subtitle">Years of Love</span>
+                    <span class="front-initials">S & V</span>
+                </div>
+            </div>
+
+            <!-- Inside Invitation -->
+            <div class="card-inside">
+                <div class="card-inner">
+
+                    <div class="card-kicker">
+                        Celebrating 25 Years of Togetherness
+                    </div>
+
+                    <div class="script">
+                        A Silver Anniversary
+                    </div>
+
+                    <div class="names">
+                        Sudesh <span class="amp">&</span> Varada
+                        <br>
+                        Kamat
+                    </div>
+
+                    <div class="anniversary">
+                        25 Years Together
+                    </div>
+
+                    <div class="rule"></div>
+
+                    <p class="message">
+                        25 years of love, laughter and beautiful memories.
+                        Join us as we celebrate this wonderful journey
+                        and the many moments still to come.
+                    </p>
+
+                    <div class="date">
+                        3rd January 2027
+                    </div>
+
+                    <div class="details">
+                        <strong>7:30 PM onwards</strong>
+                    </div>
+
+                    <div class="rule"></div>
+
+                    <div class="card-kicker">
+                        At our home
+                    </div>
+
+                    <div class="address">
+                        H. No. 1818, Martin Residency,
+                        <br>
+                        Opp. St. Joaquim Chapel,
+                        <br>
+                        Borda, Fatorda, Goa.
+                    </div>
+
+                    <div class="script closing">
+                        We look forward to celebrating with you!
+                    </div>
+
+                    <div class="script close">
+                        Gifts in blessings only!
+                    </div>
+
+                </div>
+            </div>
+
+        </article>
+
+        <!-- Envelope -->
+        <div class="envelope"
+             id="envelope"
+             role="button"
+             tabindex="0"
+             aria-label="Open the anniversary invitation">
+
+            <div class="pocket"></div>
+            <div class="lace"></div>
+            <div class="flap"></div>
+            <div class="seal">S & V</div>
+
+        </div>
+
+    </section>
+
+    <!-- Instruction -->
+    <p class="swipe-hint" id="swipeHint" aria-live="polite">
+        Tap the envelope to open
+    </p>
+
+    <!-- Open Button -->
+    <button class="open-button" id="openButton">
+        Open your invitation
+    </button>
+
+    <p class="footer">
+        Celebrating 25 beautiful years of love
+    </p>
+
+    <!-- Background Music -->
+    <audio
+        id="backgroundMusic"
+        autoplay
+        loop
+        preload="auto"
+        playsinline>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Music Button: ON by default -->
+    <button
+        id="musicToggle"
+        class="music-toggle"
+        type="button"
+        aria-label="Turn music off"
+        title="Turn music off">
+        🔊
+    </button>
+
+</main>
+
+<!-- Load JavaScript after HTML -->
+<script src="script.js"></script>
+
+</body>
+</html>

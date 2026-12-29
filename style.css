@@ -1,0 +1,787 @@
+/* =====================================
+   GENERAL PAGE
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Cormorant Garamond', serif;
+    background: #4b1014;
+    color: #f8e9c9;
+}
+
+.page {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background:
+        radial-gradient(ellipse at center, #681b20 0%, #4b1014 65%, #31090d 100%);
+}
+
+
+/* =====================================
+   INTRODUCTION
+===================================== */
+
+.intro {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    text-align: center;
+    padding: clamp(15px, 3vh, 30px) 12px 5px;
+    flex-shrink: 0;
+}
+
+.eyebrow {
+    color: #d9bd8b;
+    font-size: clamp(10px, 2.5vw, 13px);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+}
+
+.intro h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(29px, 7vw, 43px);
+    font-weight: 400;
+    color: #fff0d1;
+    line-height: 1.15;
+}
+
+.hint {
+    font-size: clamp(12px, 3vw, 15px);
+    color: #e2cda9;
+    margin-top: 5px;
+}
+
+
+/* =====================================
+   ENVELOPE SCENE
+===================================== */
+
+.scene {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1200px;
+}
+
+
+/* =====================================
+   ENVELOPE
+===================================== */
+
+.envelope {
+    position: absolute;
+    width: min(88vw, 430px);
+    height: clamp(170px, 32vh, 250px);
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+
+    background: #f5e8c9;
+    border-radius: 5px 5px 12px 12px;
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.35),
+        0 0 0 1px rgba(220, 190, 130, 0.4);
+
+    cursor: pointer;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.pocket {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        145deg,
+        #fff2d7,
+        #e7d3a9
+    );
+
+    clip-path: polygon(
+        0 0,
+        50% 68%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+
+    border-radius: inherit;
+    z-index: 2;
+}
+
+.lace {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+
+    background:
+        linear-gradient(
+            145deg,
+            transparent 49.5%,
+            #c4aa76 50%,
+            transparent 50.5%
+        ),
+        linear-gradient(
+            35deg,
+            transparent 49.5%,
+            #c4aa76 50%,
+            transparent 50.5%
+        );
+
+    opacity: 0.7;
+}
+
+.flap {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 58%;
+
+    background: linear-gradient(
+        135deg,
+        #fff3da,
+        #e7d3ad
+    );
+
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+
+    transform-origin: top center;
+    transition: transform 0.8s ease;
+    z-index: 4;
+}
+
+
+/* =====================================
+   ENVELOPE SEAL
+===================================== */
+
+.seal {
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+
+    background: radial-gradient(
+        circle,
+        #f3e5bd,
+        #d4bd85
+    );
+
+    border: 3px double #a98b52;
+
+    color: #663b2d;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+
+    z-index: 6;
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+
+.emerged .flap {
+    transform: rotateX(180deg);
+}
+
+.emerged .envelope {
+    opacity: 0.9;
+}
+
+
+/* =====================================
+   INVITATION CARD
+===================================== */
+
+.card {
+    position: fixed;
+    z-index: 10;
+
+    top: 50%;
+    left: 50%;
+
+    width: min(88vw, 430px);
+    height: 145px;
+
+    transform: translate(-50%, calc(-50% + 38vh));
+
+    background: #fbf0d8;
+    color: #4a2922;
+
+    border: 5px solid #e6d5ae;
+    border-radius: 5px;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.45);
+
+    overflow: hidden;
+
+    transition:
+        height 0.9s ease,
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+
+    touch-action: pan-y;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+
+/* Card emerges above envelope */
+
+.emerged .card {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translate(-50%, calc(-50% + 9vh));
+}
+
+
+/* Card opens in the centre */
+
+.unfolded .card {
+    height: min(84svh, 720px);
+    transform: translate(-50%, -50%);
+    overflow: visible;
+}
+
+
+/* =====================================
+   FOLDED FRONT
+===================================== */
+
+.folded-front {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        135deg,
+        #fff5df,
+        #f0dfbc
+    );
+
+    transition:
+        opacity 0.45s ease,
+        transform 0.7s ease;
+
+    transform-origin: top center;
+    backface-visibility: hidden;
+}
+
+.front-decoration {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    text-align: center;
+}
+
+.front-small {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #92794c;
+}
+
+.front-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 55px;
+    color: #a68a51;
+    line-height: 1;
+}
+
+.front-subtitle {
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.front-initials {
+    font-family: 'Great Vibes', cursive;
+    font-size: 23px;
+    margin-top: 5px;
+}
+
+.unfolded .folded-front {
+    opacity: 0;
+    transform: rotateX(-100deg);
+    pointer-events: none;
+}
+
+
+/* =====================================
+   INSIDE OF INVITATION
+===================================== */
+
+.card-inside {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: clamp(9px, 2.2vw, 17px);
+
+    opacity: 0;
+    visibility: hidden;
+
+    background: linear-gradient(
+        145deg,
+        #fff7e6,
+        #f4e6c9 65%,
+        #ebd9b5
+    );
+
+    transition: opacity 0.5s ease 0.35s;
+}
+
+.unfolded .card-inside {
+    opacity: 1;
+    visibility: visible;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+
+    text-align: center;
+
+    border: 1px solid #d8c49b;
+
+    padding:
+        clamp(5px, 1.5vh, 13px)
+        clamp(5px, 2vw, 13px);
+
+    overflow: hidden;
+}
+
+
+/* =====================================
+   INVITATION TYPOGRAPHY
+===================================== */
+
+.card-kicker {
+    color: #9b8355;
+    font-size: clamp(9px, 2.5vw, 13px);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+.script {
+    font-family: 'Great Vibes', cursive;
+    color: #79513e;
+    font-size: clamp(21px, 6vw, 34px);
+    line-height: 1.05;
+}
+
+.names {
+    font-size: clamp(23px, 6.2vw, 35px);
+    line-height: 1.05;
+    color: #442820;
+    font-weight: 500;
+}
+
+.amp {
+    color: #b59a60;
+    font-family: 'Great Vibes', cursive;
+}
+
+.anniversary {
+    color: #a28a5b;
+    font-size: clamp(10px, 2.7vw, 14px);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.rule {
+    width: 48%;
+    height: 1px;
+    background: #c9b386;
+    flex-shrink: 0;
+}
+
+.message {
+    font-size: clamp(11px, 3vw, 15px);
+    line-height: 1.35;
+    color: #60493a;
+    max-width: 340px;
+}
+
+.date {
+    color: #77543a;
+    font-size: clamp(17px, 4.8vw, 25px);
+    letter-spacing: 2px;
+}
+
+.details {
+    font-size: clamp(14px, 3.7vw, 19px);
+    color: #52372c;
+}
+
+.address {
+    font-size: clamp(11px, 3vw, 15px);
+    line-height: 1.35;
+    color: #60493a;
+}
+
+.closing {
+    font-size: clamp(18px, 5vw, 27px);
+    white-space: nowrap;
+}
+
+
+/* =====================================
+   ENVELOPE AFTER OPENING
+===================================== */
+
+.unfolded .envelope {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 30px);
+}
+
+
+/* =====================================
+   BUTTON AND INSTRUCTIONS
+===================================== */
+
+.swipe-hint {
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+
+    color: #f0d8bd;
+    font-size: clamp(13px, 3.5vw, 16px);
+    text-align: center;
+
+    padding: 5px 10px;
+    min-height: 27px;
+}
+
+.open-button {
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+
+    padding: 12px 32px;
+    margin: 5px 0 8px;
+
+    border: 1px solid #c7a779;
+    border-radius: 30px;
+
+    background: transparent;
+    color: #f6e4c5;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.open-button:hover {
+    background: #f4e2c0;
+    color: #4b1014;
+}
+
+.open-button:disabled {
+    opacity: 0.65;
+}
+
+.footer {
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+
+    padding: 0 10px 12px;
+
+    color: #d5b993;
+    font-size: 13px;
+    text-align: center;
+}
+
+
+/* =====================================
+   ROSE PETALS
+===================================== */
+
+.petal {
+    position: absolute;
+    width: 17px;
+    height: 27px;
+    border-radius: 80% 10% 80% 10%;
+
+    background: linear-gradient(
+        135deg,
+        #e44856,
+        #8c1425
+    );
+
+    opacity: 0.75;
+    transform: rotate(35deg);
+    z-index: 1;
+
+    animation: floatPetal 5s ease-in-out infinite;
+}
+
+.p1 {
+    top: 24%;
+    left: 9%;
+}
+
+.p2 {
+    top: 38%;
+    right: 9%;
+    animation-delay: 1s;
+}
+
+.p3 {
+    top: 67%;
+    left: 5%;
+    animation-delay: 2s;
+}
+
+.p4 {
+    top: 76%;
+    right: 8%;
+    animation-delay: 1.5s;
+}
+
+.p5 {
+    top: 15%;
+    right: 17%;
+    animation-delay: 2.5s;
+}
+
+.p6 {
+    top: 54%;
+    left: 15%;
+    animation-delay: 3s;
+}
+
+@keyframes floatPetal {
+
+    0%, 100% {
+        transform: translateY(0) rotate(35deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(65deg);
+    }
+
+}
+
+
+/* =====================================
+   SMALL PHONE SCREENS
+===================================== */
+
+@media (max-height: 700px) {
+
+    .intro {
+        padding-top: 8px;
+    }
+
+    .intro h1 {
+        font-size: 29px;
+    }
+
+    .hint {
+        font-size: 11px;
+    }
+
+    .unfolded .card {
+        height: 86svh;
+    }
+
+    .card-inner {
+        padding: 4px;
+    }
+
+    .script {
+        font-size: 21px;
+    }
+
+    .names {
+        font-size: 23px;
+    }
+
+    .message {
+        font-size: 11px;
+    }
+
+    .address {
+        font-size: 10px;
+    }
+
+    .closing {
+        font-size: 18px;
+    }
+
+    .open-button {
+        padding: 8px 25px;
+        margin: 2px 0 5px;
+    }
+
+    .footer {
+        padding-bottom: 5px;
+    }
+
+}
+
+
+/* =====================================
+   DESKTOP
+===================================== */
+
+@media (min-width: 700px) {
+
+    .card {
+        width: 420px;
+    }
+
+    .envelope {
+        width: 420px;
+    }
+
+}
+
+
+/* =====================================
+   CLEAN SCREEN WHEN INVITATION UNFOLDS
+===================================== */
+
+.page:has(.scene.unfolded) .intro {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease;
+}
+
+.page:has(.scene.unfolded) .petal {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.page:has(.scene.unfolded) .open-button,
+.page:has(.scene.unfolded) .footer {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.page:has(.scene.unfolded) .swipe-hint {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.unfolded .card,
+.unfolded .card-inside {
+    opacity: 1;
+}
+
+.unfolded .card {
+    z-index: 20;
+}
+
+
+/* =====================================
+   SMALL CIRCULAR MUSIC BUTTON
+===================================== */
+
+.music-toggle {
+    position: fixed;
+
+    /* Bottom-right corner */
+    bottom: 14px;
+    right: 14px;
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border-radius: 50%;
+    border: 1px solid #d4af37;
+
+    background: rgba(90, 10, 20, 0.9);
+    color: white;
+
+    font-size: 15px;
+    line-height: 1;
+
+    cursor: pointer;
+    z-index: 10000;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+.music-toggle:hover {
+    transform: scale(1.08);
+    background: #8b1725;
+}
+
+.music-toggle:focus-visible {
+    outline: 2px solid #f8e9c9;
+    outline-offset: 3px;
+}
