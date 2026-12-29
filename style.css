@@ -275,7 +275,7 @@ body {
     visibility: visible;
     pointer-events: auto;
 
-    transform: translate(-50%, calc(-50% + 9vh));
+    transform: translate(-50%, calc(-50% - 2vh));
 }
 
 
@@ -283,7 +283,7 @@ body {
 
 .unfolded .card {
     height: min(84svh, 720px);
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -40%);
     overflow: visible;
 }
 
@@ -784,4 +784,32 @@ body {
 .music-toggle:focus-visible {
     outline: 2px solid #f8e9c9;
     outline-offset: 3px;
+}
+
+
+/* Creator credit */
+.creator-credit {
+    text-align: center;
+    margin: 22px auto 15px;
+    padding: 8px 12px;
+    color: #e8d2a0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    line-height: 1.6;
+}
+
+.creator-credit span {
+    display: block;
+    font-style: italic;
+    font-size: 12px;
+}
+
+.creator-credit strong {
+    display: block;
+    font-family: 'Great Vibes', cursive;
+    font-size: 23px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    color: #d4af37;
 }
